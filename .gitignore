@@ -1,0 +1,29 @@
+# --- Mac / エディタ ---
+.DS_Store
+**/.DS_Store
+.vscode/
+.idea/
+.claude/
+*.swp
+*~
+
+# --- 機密・認証情報 ---
+.env
+.env.*
+wp-config.php
+*.sql
+*.pem
+*.key
+
+# --- デザイン原本・大容量ファイル ---
+*.psd
+*.ai
+*.fig
+*.zip
+
+# --- ビルド・依存 ---
+node_modules/
+_site/
+
+# note RSSのキャッシュ
+api/note-cache.json
