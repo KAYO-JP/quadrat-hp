@@ -1,6 +1,6 @@
 (function(){
   var root=document.documentElement, btn=document.querySelector('.theme');
-  function label(){ if(btn) btn.textContent = root.dataset.theme==='light' ? 'Black' : 'White'; }
+  function label(){ if(btn) btn.setAttribute('aria-label', root.dataset.theme==='light' ? '黒背景に切り替え' : '白背景に切り替え'); }
   label();
   if(!btn) return;
   btn.addEventListener('click',function(){

@@ -6,7 +6,7 @@
 ## 使用技術
 - HTML / CSS / JavaScript
 - GSAP（スクロールアニメーション）
-- PHP（note の RSS から関連記事を取得して表示・1時間キャッシュ）
+- PHP（note・YouTube の RSS から最新記事・動画を取得して表示・1時間キャッシュ）
 
 ## 制作
 Design & Code: Kayo Itakura（QUADRAT）
