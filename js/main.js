@@ -86,13 +86,13 @@
 })();
 
 (function(){
-  /* square cursor: follows pointer, grows + inverts on hover */
+  /* square cursor: follows pointer; grows into "View More" only over works / images (not over menus or text links, so they stay readable) */
   if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   var el=document.querySelector('.cursor'); if(!el) return;
   var root=document.documentElement; root.classList.add('has-cursor');
   var x=innerWidth/2,y=innerHeight/2,cx=x,cy=y,size=14,tsize=14;
   window.addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;});
-  document.addEventListener('mouseover',function(e){var on=e.target.closest&&e.target.closest('a,button,[role=button]'); tsize=on?92:14; el.classList.toggle('is-link',!!on);});
+  document.addEventListener('mouseover',function(e){var on=e.target.closest&&e.target.closest('.posters__cta,.svc__open,.mk2__watch a,.mk2__read a,.modal__lk'); tsize=on?92:14; el.classList.toggle('is-link',!!on);});
   (function loop(){
     cx+=(x-cx)*.28; cy+=(y-cy)*.28; size+=(tsize-size)*.2;
     el.style.width=el.style.height=size+'px';
