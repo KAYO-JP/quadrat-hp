@@ -187,8 +187,8 @@
   gsap.set('.structure .meta',{opacity:0});
 
   var t2=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#s2',start:'top top',end:'+=240%',scrub:.6,pin:true,anticipatePin:1,onToggle:function(s){inView=s.isActive;},
-    onEnter:function(){gsap.to('.site-header .wm,.site-header .wm__sub',{opacity:1,duration:.6});},
-    onLeaveBack:function(){gsap.to('.site-header .wm,.site-header .wm__sub',{opacity:0,duration:.4});}}});
+    /* 2026-12-16: header logo is always visible (no fade-in on scroll) */
+    }});
   t2.to(G,{p:1,duration:1.6,ease:'power1.inOut',onUpdate:draw},0)
     .to('.structure__word span',{yPercent:0,stagger:.07,duration:.7,ease:'power3.out'},1.5)
     .to('.structure .meta',{opacity:1,duration:.5},2.7)

@@ -584,3 +584,6 @@ a:focus-visible,button:focus-visible{outline-color:var(--q-accent)}
 
 /* ---- 2026-12-16 about: Japanese on the left, English on the right ---- */
 .lead2__jp{order:-1}
+
+/* ---- 2026-12-16 header logo: always visible from the first view ---- */
+.site-header .wm,.site-header .wm__sub{opacity:1!important}
