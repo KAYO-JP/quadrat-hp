@@ -562,3 +562,10 @@ a:focus-visible,button:focus-visible{outline-color:var(--q-accent)}
 /* v2.6 : contact starts from pure black (photo fades in) */
 .contact{background:#000}
 .contact__photo{clip-path:none}
+
+/* ---- 2026-12-16 header: nav items vertically centered to logo ---- */
+@media (min-width:701px){
+  .site-header{align-items:center}
+  .site-header nav a,.site-header .theme{padding-top:0;padding-bottom:0;align-self:center}
+  .site-header .theme{align-items:center}
+}
