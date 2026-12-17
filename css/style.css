@@ -588,6 +588,5 @@ a:focus-visible,button:focus-visible{outline-color:var(--q-accent)}
 /* ---- 2026-12-16 header logo: always visible from the first view ---- */
 .site-header .wm,.site-header .wm__sub{opacity:1!important}
 
-/* ---- 2026-12-17 buttons: no dot, text centered ---- */
-.pill::before,.pill--sm::before{content:none;display:none}
-.pill--sm{padding:0 34px}
+/* ---- 2026-12-17 buttons: the dot becomes a small square (QUADRAT = square) ---- */
+.pill::before,.pill--sm::before{border-radius:0}
