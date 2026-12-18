@@ -17,7 +17,7 @@
   figs.forEach(function(f,k){
     var p=a[k], img=f.querySelector('img'); if(!img) return;
     img.src='assets/posters/pool/'+p[0];
-    img.alt='QUADRAT mini poster '+p[1];
+    img.alt='QUADRAT (コドラート) MiniPoster '+p[1];
     f.dataset.year=p[1];
   });
   var cap=document.querySelector('.posters__cap b'); if(cap) cap.textContent=a[0][1];
