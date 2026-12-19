@@ -666,3 +666,14 @@ html[data-theme="dark"]{--q-ink0:#4d4d4d}
   .site-header{animation:none}
 }
 @keyframes fbIn{from{transform:translateY(100%)}to{transform:none}}
+
+/* ---- 2026-12-19 ink: paler start, black one character at a time (js/ink.js) ---- */
+:root{--q-ink0:#dcdcdc}
+html[data-theme="dark"]{--q-ink0:#3a3a3a}
+.ink .ch{color:var(--q-ink0)!important;transition:color .35s ease}
+.ink .ch.on,.ink--done .ch{color:var(--q-paper)!important}
+.ink--done,.ink--done .ab__en,.ink--done dt,.ink--done dd{--ink:1}
+
+/* ---- 2026-12-19 About (HP): English a little smaller ---- */
+.lead2__en{font-size:clamp(12.5px,1.1vw,16.5px)}
+.lead2__en{font-size:clamp(11.5px,1vw,15px)}
