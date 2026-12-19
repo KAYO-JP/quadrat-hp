@@ -677,3 +677,8 @@ html[data-theme="dark"]{--q-ink0:#3a3a3a}
 /* ---- 2026-12-19 About (HP): English a little smaller ---- */
 .lead2__en{font-size:clamp(12.5px,1.1vw,16.5px)}
 .lead2__en{font-size:clamp(11.5px,1vw,15px)}
+
+/* ---- 2026-12-19 English: no ink animation, fixed dark gray ---- */
+:root{--q-en:#6e6e6e}
+html[data-theme="dark"]{--q-en:#a3a3a3}
+html body .ab__en,html body .ink .ab__en,html body .lead2__en,html body .lead2__en *,html body .ab__dl dd .ab__en{color:var(--q-en)!important}

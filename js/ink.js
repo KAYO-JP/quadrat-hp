@@ -2,7 +2,8 @@
    at about reading speed, as the paragraph scrolls up through the screen.
    Used on the HP About (.lead2) and about.html (.ab__pair, timeline). */
 (function(){
-  var els=[].slice.call(document.querySelectorAll('.lead2 > p, .ab__pair > *, .ab__dl > div'));
+  var EN='.ab__en, .lead2__en';   /* 英語は対象外（濃いめのグレーで固定） */
+  var els=[].slice.call(document.querySelectorAll('.lead2 > p, .ab__pair > *, .ab__dl > div')).filter(function(e){return !e.matches(EN);});
   if(!els.length) return;
   var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   els.forEach(function(e){e.classList.add('ink');});
@@ -11,7 +12,7 @@
   /* 文字を1文字ずつ <span class="ch"> に包む（リンクなどの中の文字も） */
   var items=els.map(function(el){
     var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null), nodes=[], n;
-    while((n=tw.nextNode())) if(n.nodeValue.trim()) nodes.push(n);
+    while((n=tw.nextNode())) if(n.nodeValue.trim() && !n.parentNode.closest(EN)) nodes.push(n);
     var chs=[];
     nodes.forEach(function(t){
       var f=document.createDocumentFragment();
