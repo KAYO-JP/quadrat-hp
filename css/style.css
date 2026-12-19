@@ -597,3 +597,10 @@ a:focus-visible,button:focus-visible{outline-color:var(--q-accent)}
 .is-static .contact__photo{opacity:1}
 .is-static .contact__photo img{transform:scale(1.5);transform-origin:50% 100%;object-position:50% 100%}
 .is-static .contact__ui{opacity:1;transform:none}
+
+/* ---- 2026-12-19 About text: gray → black as it scrolls in (replaces the orange underline) ---- */
+:root{--q-ink0:#c9c9c9}
+html[data-theme="dark"]{--q-ink0:#4d4d4d}
+.hl{background-image:none!important;padding-bottom:0}
+.ink,.ink .ab__en,.ink dt,.ink dd{color:color-mix(in srgb,var(--q-paper) calc(var(--ink,1) * 100%),var(--q-ink0))!important;transition:color .15s linear}
+.ink a{border-bottom-color:currentColor}

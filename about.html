@@ -27,7 +27,7 @@
     r.dataset.theme = t || (mq && mq.matches ? "dark" : "light");
     if (mq && !t) { var f = function (e) { var s = null; try { s = localStorage.getItem("q-theme2"); } catch (x) { } if (s) return; r.dataset.theme = e.matches ? "dark" : "light"; window.dispatchEvent(new Event("themechange")); }; if (mq.addEventListener) mq.addEventListener("change", f); else if (mq.addListener) mq.addListener(f); }
   })();</script>
-  <link rel="stylesheet" href="css/style.css?v=20261218a">
+  <link rel="stylesheet" href="css/style.css?v=20261219a">
   <style>
     .ab {
       padding: calc(var(--hh, 60px) + var(--pad)*4) 0 calc(var(--pad)*4);
@@ -166,6 +166,17 @@
         gap: 0
       }
     }
+
+    /* 2026-12-19 bilingual: Japanese left, English right (stacked on phones) */
+    .ab__txt { max-width: none }
+    .ab__pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3vw, 56px); align-items: start }
+    .ab__pair + .ab__pair, .ab__pair + p, p + .ab__pair, .ab__pair + .ab__links, .ab__pair + .ab__dl { margin-top: 1.4em }
+    .ab__pair--h { margin-top: 2.6em }
+    .ab__pair > p + p, .ab__pair > * + * { margin-top: 0 }
+    .ab__pair--h .ab__h { margin: 0 }
+    .ab__en { font: 500 clamp(13px, 1.15vw, 18px)/1.75 var(--f-label); letter-spacing: -.005em }
+    .ab__dl dd .ab__en { display: block; font-size: .85em; color: var(--q-mute) }
+    @media (max-width: 700px) { .ab__pair { grid-template-columns: 1fr; gap: .6em } }
   </style>
 </head>
 
@@ -209,18 +220,18 @@
     <section class="g6 ab__sec" aria-label="誰が">
       <p class="cap c2">Who<small>誰が</small></p>
       <div class="ab__txt c3-6">
-        <p>Qです。東京を拠点に、2021年からアートブランドQUADRAT (コドラート)を始めました。</p>
+        <div class="ab__pair"><p>Qです。東京を拠点に、2021年からアートブランドQUADRAT (コドラート)を始めました。</p><p class="ab__en" lang="en">I'm Q. Based in Tokyo, I started the art brand QUADRAT in 2021.</p></div>
       </div>
     </section>
 
     <section class="g6 ab__sec" aria-label="なぜ描くか">
       <p class="cap c2">Why<small>なぜ描くか</small></p>
       <div class="ab__txt c3-6">
-        <p>整った四角のなかに、少しだけズレを置いた作品を描いています。見慣れた部屋の景色が、ほんの少し違って見える。そのきっかけになればと思っています。</p>
-        <p>描きはじめたのは、会社員として働いていたころです。職場のあるビルにはデザイン関連の会社が多く、その空気に刺激を受けました。自分も表現してみたくなり、絵の具と筆を買い、描きはじめました。</p>
-        <p>特別な技術はありません。ただ、図形と色の組み合わせが好きでした。エルズワース・ケリーやバウハウスに出会い、ミッドセンチュリーのデザインにもひかれていきました。</p>
-        <h3 class="ab__h">なぜMiniPosterなのか</h3>
-        <p>ポスターは本来、たくさん刷って配るためのものです。私は、手を止めずに作り続けることそのものが好きです。だから一枚ずつ手で描いた作品に、あえて「ポスター」と名付けました。人の手でする大量生産という、ちょっとした皮肉であり、宣言でもあります。サイズはポストカードほどなので、「MiniPoster」です。</p>
+        <div class="ab__pair"><p>整った四角のなかに、少しだけズレを置いた作品を描いています。見慣れた部屋の景色が、ほんの少し違って見える。そのきっかけになればと思っています。</p><p class="ab__en" lang="en">I paint works that place a slight shift inside an orderly square. I hope they give a familiar room a reason to look a little different.</p></div>
+        <div class="ab__pair"><p>描きはじめたのは、会社員として働いていたころです。職場のあるビルにはデザイン関連の会社が多く、その空気に刺激を受けました。自分も表現してみたくなり、絵の具と筆を買い、描きはじめました。</p><p class="ab__en" lang="en">I started painting while I was working at a company. The building I worked in was full of design studios, and that atmosphere inspired me. I wanted to make something of my own, so I bought paints and brushes and began.</p></div>
+        <div class="ab__pair"><p>特別な技術はありません。ただ、図形と色の組み合わせが好きでした。エルズワース・ケリーやバウハウスに出会い、ミッドセンチュリーのデザインにもひかれていきました。</p><p class="ab__en" lang="en">I have no special technique. I simply loved putting shapes and colors together. Discovering Ellsworth Kelly and the Bauhaus, I was drawn to mid-century design as well.</p></div>
+        <div class="ab__pair ab__pair--h"><h3 class="ab__h">なぜMiniPosterなのか</h3><p class="ab__h ab__en" lang="en">Why MiniPoster</p></div>
+        <div class="ab__pair"><p>ポスターは本来、たくさん刷って配るためのものです。私は、手を止めずに作り続けることそのものが好きです。だから一枚ずつ手で描いた作品に、あえて「ポスター」と名付けました。人の手でする大量生産という、ちょっとした皮肉であり、宣言でもあります。サイズはポストカードほどなので、「MiniPoster」です。</p><p class="ab__en" lang="en">A poster is made to be printed in large numbers and handed out. What I love is the act of making itself, without stopping. So I named my hand-painted, one-of-a-kind works “posters” on purpose. It is a small irony, mass production by human hands, and a small declaration too. They are about the size of a postcard, hence “MiniPoster.”</p></div>
         <p><a href="https://note.com/quadrat/n/na616a85003ec" target="_blank" rel="noopener">MiniPosterの名前の由来は、noteにも書いています →</a></p>
       </div>
     </section>
@@ -228,10 +239,10 @@
     <section class="g6 ab__sec" aria-label="どう描くか">
       <p class="cap c2">How<small>どう描くか</small></p>
       <div class="ab__txt c3-6">
-        <p>使うのは、アクリル、色鉛筆、クラフト紙です。</p>
-        <p>図形に、意味は持たせていません。そのとき使いたい色で、形を組み合わせているだけです。</p>
-        <p>見た人が「〇〇っぽい」と思ってくれたら、それが正解です。その人が自分で何かを見つけて、愛着を持ってくれる。そこまでで、一枚の作品だと思っています。</p>
-        <p>描く手元は動画で、描いたときの気持ちはnoteで見られます。</p>
+        <div class="ab__pair"><p>使うのは、アクリル、色鉛筆、クラフト紙です。</p><p class="ab__en" lang="en">I work with acrylic paint, colored pencil and craft paper.</p></div>
+        <div class="ab__pair"><p>図形に、意味は持たせていません。そのとき使いたい色で、形を組み合わせているだけです。</p><p class="ab__en" lang="en">The shapes carry no meaning. I simply combine forms in the colors I want to use at that moment.</p></div>
+        <div class="ab__pair"><p>見た人が「〇〇っぽい」と思ってくれたら、それが正解です。その人が自分で何かを見つけて、愛着を持ってくれる。そこまでで、一枚の作品だと思っています。</p><p class="ab__en" lang="en">If someone looks at it and thinks it looks like something, that is the right answer. When they find something in it on their own and grow fond of it, that is when the work is complete.</p></div>
+        <div class="ab__pair"><p>描く手元は動画で、描いたときの気持ちはnoteで見られます。</p><p class="ab__en" lang="en">You can watch my hands at work on video, and read how I felt while painting on note.</p></div>
         <div class="ab__links">
           <a href="https://www.youtube.com/@quadratart" target="_blank" rel="noopener">YouTube →</a>
           <a href="https://note.com/quadrat/m/maedec4a37c39" target="_blank" rel="noopener">note →</a>
@@ -242,25 +253,25 @@
     <section class="g6 ab__sec" aria-label="作品に会える場所">
       <p class="cap c2">Where<small>作品に会える場所</small></p>
       <div class="ab__txt c3-6">
-        <p>作品は、石川県白山市の雑貨店「なんか」でお取り扱いいただいております。</p>
+        <div class="ab__pair"><p>作品は、石川県白山市の雑貨店「なんか」でお取り扱いいただいております。</p><p class="ab__en" lang="en">My work is carried at Nanka, a general store in Hakusan, Ishikawa.</p></div>
         <p><a href="https://www.instagram.com/nanka_tsurugi/" target="_blank"
             rel="noopener">「なんか」のInstagram：@nanka_tsurugi →</a></p>
         <dl class="ab__dl">
           <div>
             <dt>2026.11</dt>
-            <dd>なんか（石川県白山市）　在廊</dd>
+            <dd>なんか（石川県白山市）　在廊<span class="ab__en" lang="en">In-store days at Nanka (Hakusan, Ishikawa)</span></dd>
           </div>
           <div>
             <dt>2026.07</dt>
-            <dd>高円寺　グループ展</dd>
+            <dd>高円寺　グループ展<span class="ab__en" lang="en">Group exhibition, Koenji</span></dd>
           </div>
           <div>
             <dt>2025</dt>
-            <dd>代官山　グループ展</dd>
+            <dd>代官山　グループ展<span class="ab__en" lang="en">Group exhibition, Daikanyama</span></dd>
           </div>
           <div>
             <dt>2023.09</dt>
-            <dd>なんか（石川県白山市）　ウォールアート制作</dd>
+            <dd>なんか（石川県白山市）　ウォールアート制作<span class="ab__en" lang="en">Wall art for Nanka (Hakusan, Ishikawa)</span></dd>
           </div>
         </dl>
       </div>
@@ -269,7 +280,7 @@
     <section class="g6 ab__sec" aria-label="つながる">
       <p class="cap c2">Connect<small>つながる</small></p>
       <div class="ab__txt c3-6">
-        <p>制作の様子や展示のお知らせは、Instagramでお伝えしています。</p>
+        <div class="ab__pair"><p>制作の様子や展示のお知らせは、Instagramでお伝えしています。</p><p class="ab__en" lang="en">I share the making process and exhibition news on Instagram.</p></div>
         <div class="ab__links">
           <a href="https://www.instagram.com/quadrattttt/" target="_blank" rel="noopener">Instagram →</a>
           <a href="https://note.com/quadrat" target="_blank" rel="noopener">note →</a>
@@ -306,6 +317,7 @@
         else { m.hidden = false; requestAnimationFrame(function () { m.classList.add('is-open'); }); }
       });
     })();</script>
+  <script src="js/ink.js?v=20261219a" defer></script>
   <script src="js/sub.js?v=20261216b" defer></script>
   <script src="/analytics.js" defer></script>
 </body>
