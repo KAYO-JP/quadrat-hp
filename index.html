@@ -34,14 +34,14 @@
     r.dataset.theme = t || (mq && mq.matches ? "dark" : "light");
     if (mq && !t) { var f = function (e) { var s = null; try { s = localStorage.getItem("q-theme2"); } catch (x) { } if (s) return; r.dataset.theme = e.matches ? "dark" : "light"; window.dispatchEvent(new Event("themechange")); }; if (mq.addEventListener) mq.addEventListener("change", f); else if (mq.addListener) mq.addListener(f); }
   })();</script>
-  <link rel="stylesheet" href="css/style.css?v=20261219a">
+  <link rel="stylesheet" href="css/style.css?v=20261219b">
 </head>
 
 <body>
   <header class="site-header">
     <a href="#s1" aria-label="QUADRAT"><img class="wm" src="assets/logo/wordmark_white.svg" alt="QUADRAT" width="157"
         height="20"><span class="wm__sub">art &amp; design</span></a>
-    <button class="theme" type="button" aria-label="背景色を切り替え" title="背景色を切り替え"><svg class="ico ico--sun"
+    <div class="hd-tools"><button class="theme" type="button" aria-label="背景色を切り替え" title="背景色を切り替え"><svg class="ico ico--sun"
         viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"
         stroke-linecap="round" aria-hidden="true">
         <circle cx="12" cy="12" r="4" />
@@ -50,7 +50,7 @@
       </svg><svg class="ico ico--moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
         stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
-      </svg></button>
+      </svg></button><a class="hd-ig" href="https://www.instagram.com/quadrattttt/" target="_blank" rel="noopener" aria-label="Instagram（新しいタブで開く）" title="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a></div>
     <nav><a href="about.html">About</a><a href="#notes">Making</a><a href="#service">Works</a><a href="../gallery/"
         target="_blank" rel="noopener">Gallery<small aria-hidden="true">↗</small></a><a href="../portfolio/"
         target="_blank" rel="noopener">Portfolio<small aria-hidden="true">↗</small></a></nav>

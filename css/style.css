@@ -604,3 +604,16 @@ html[data-theme="dark"]{--q-ink0:#4d4d4d}
 .hl{background-image:none!important;padding-bottom:0}
 .ink,.ink .ab__en,.ink dt,.ink dd{color:color-mix(in srgb,var(--q-paper) calc(var(--ink,1) * 100%),var(--q-ink0))!important;transition:color .15s linear}
 .ink a{border-bottom-color:currentColor}
+
+/* ---- 2026-12-19 header: Instagram icon next to the moon ---- */
+.site-header .hd-tools{grid-column:2;display:flex;align-items:center;gap:18px;align-self:center}
+.site-header .hd-tools .theme{grid-column:auto;padding:0}
+.site-header .hd-ig{display:flex;color:inherit;transition:color .25s}
+.site-header .hd-ig:hover{color:var(--q-accent)}
+.site-header .hd-ig svg{display:block}
+@media (max-width:700px){
+  .site-header .hd-tools{margin-left:auto;gap:4px}
+  .site-header .hd-tools .theme{width:44px;height:44px;align-items:center;justify-content:center}
+  .site-header .hd-ig{width:44px;height:44px;align-items:center;justify-content:center}
+  .site-header .hd-ig svg{width:16px;height:16px}
+}
