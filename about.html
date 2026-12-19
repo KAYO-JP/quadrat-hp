@@ -27,7 +27,7 @@
     r.dataset.theme = t || (mq && mq.matches ? "dark" : "light");
     if (mq && !t) { var f = function (e) { var s = null; try { s = localStorage.getItem("q-theme2"); } catch (x) { } if (s) return; r.dataset.theme = e.matches ? "dark" : "light"; window.dispatchEvent(new Event("themechange")); }; if (mq.addEventListener) mq.addEventListener("change", f); else if (mq.addListener) mq.addListener(f); }
   })();</script>
-  <link rel="stylesheet" href="css/style.css?v=20261219b">
+  <link rel="stylesheet" href="css/style.css?v=20261219d">
   <style>
     .ab {
       padding: calc(var(--hh, 60px) + var(--pad)*4) 0 calc(var(--pad)*4);
@@ -298,7 +298,7 @@
 
   <script>(function () {
       var root = document.documentElement, btn = document.querySelector('.theme'), hd = document.querySelector('.site-header');
-      function hh() { if (hd) root.style.setProperty('--hh', hd.offsetHeight + 'px'); }
+      function hh() { if (hd) root.style.setProperty('--hh', (hd.getBoundingClientRect().top > 10 ? 0 : hd.offsetHeight) + 'px'); }
       hh(); window.addEventListener('resize', hh); window.addEventListener('load', hh);
       function label() { if (btn) btn.setAttribute('aria-label', root.dataset.theme === 'light' ? '黒背景に切り替え' : '白背景に切り替え'); }
       label();
@@ -313,7 +313,7 @@
         var open = mb.getAttribute('aria-expanded') === 'true';
         mb.setAttribute('aria-expanded', open ? 'false' : 'true');
         root.classList.toggle('is-menu', !open);
-        if (open) { m.classList.remove('is-open'); m.hidden = true; }
+        if (open) { m.classList.remove('is-open'); setTimeout(function () { if (!m.classList.contains('is-open')) m.hidden = true; }, 500); }
         else { m.hidden = false; requestAnimationFrame(function () { m.classList.add('is-open'); }); }
       });
     })();</script>

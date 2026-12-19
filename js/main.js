@@ -239,7 +239,7 @@
     gsap.to(o,{p:1,ease:'power2.inOut',onUpdate:clip,scrollTrigger:{trigger:sec,start:'top 100%',end:'top 38%',scrub:.8,invalidateOnRefresh:true,onRefresh:clip}});
   })();
 
-  function hhh(){var h=document.querySelector('.site-header');return h?h.offsetHeight:60;}
+  function hhh(){var h=document.querySelector('.site-header');if(!h)return 60;/* SPはヘッダーが画面の下なので、上のよけ幅は0 */return h.getBoundingClientRect().top>10?0:h.offsetHeight;}
   function setHH(){document.documentElement.style.setProperty('--hh',hhh()+'px');}
   setHH(); window.addEventListener('resize',setHH);
   /* ---------- about: pinned headline goes pale ---------- */
@@ -359,7 +359,7 @@
     if(m.hidden) return;
     m.classList.remove('is-open'); root.classList.remove('is-menu'); root.style.overflow='';
     btn.setAttribute('aria-expanded','false'); btn.removeAttribute('aria-label');
-    t=setTimeout(function(){m.hidden=true;},350);
+    t=setTimeout(function(){m.hidden=true;},500);
   }
   btn.addEventListener('click',function(){ if(m.classList.contains('is-open')) close(); else open(); });
   m.addEventListener('click',function(e){ if(e.target.closest('a')) close(); });
