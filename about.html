@@ -21,7 +21,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&amp;display=swap">
-  <script>try { var t = localStorage.getItem("q-theme2"); document.documentElement.dataset.theme = t || "light"; } catch (e) { }</script>
+  <script>/* theme: the visitor's own choice (moon button) wins; otherwise follow the OS light/dark setting */
+  (function () { var r = document.documentElement, mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null, t = null;
+    try { t = localStorage.getItem("q-theme2"); } catch (e) { }
+    r.dataset.theme = t || (mq && mq.matches ? "dark" : "light");
+    if (mq && !t) { var f = function (e) { var s = null; try { s = localStorage.getItem("q-theme2"); } catch (x) { } if (s) return; r.dataset.theme = e.matches ? "dark" : "light"; window.dispatchEvent(new Event("themechange")); }; if (mq.addEventListener) mq.addEventListener("change", f); else if (mq.addListener) mq.addListener(f); }
+  })();</script>
   <link rel="stylesheet" href="css/style.css?v=20261218a">
   <style>
     .ab {
