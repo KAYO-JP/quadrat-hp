@@ -657,3 +657,12 @@ html[data-theme="dark"]{--q-ink0:#4d4d4d}
   body{padding-bottom:calc(var(--fb) + var(--fb-pad))}
   .spmenu{bottom:calc(var(--fb) + var(--fb-pad));max-height:calc(100svh - var(--fb) - var(--fb-pad) - 48px)}
 }
+
+/* ---- 2026-12-19 SP: bottom bar slides up once after the page opens ---- */
+@media (max-width:700px){
+  .site-header{animation:fbIn .8s cubic-bezier(.16,1,.3,1) .5s both}
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){
+  .site-header{animation:none}
+}
+@keyframes fbIn{from{transform:translateY(100%)}to{transform:none}}

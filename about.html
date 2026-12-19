@@ -27,7 +27,7 @@
     r.dataset.theme = t || (mq && mq.matches ? "dark" : "light");
     if (mq && !t) { var f = function (e) { var s = null; try { s = localStorage.getItem("q-theme2"); } catch (x) { } if (s) return; r.dataset.theme = e.matches ? "dark" : "light"; window.dispatchEvent(new Event("themechange")); }; if (mq.addEventListener) mq.addEventListener("change", f); else if (mq.addListener) mq.addListener(f); }
   })();</script>
-  <link rel="stylesheet" href="css/style.css?v=20261219e">
+  <link rel="stylesheet" href="css/style.css?v=20261219f">
   <style>
     .ab {
       padding: calc(var(--hh, 60px) + var(--pad)*4) 0 calc(var(--pad)*4);
