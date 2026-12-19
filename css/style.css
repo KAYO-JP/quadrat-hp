@@ -645,3 +645,15 @@ html[data-theme="dark"]{--q-ink0:#4d4d4d}
 @media (max-width:700px) and (prefers-reduced-motion:reduce){
   .spmenu,.spmenu a{transition:none}
 }
+
+/* ---- 2026-12-19 SP: thicker bottom bar, items lifted up for the thumb ---- */
+@media (max-width:700px){
+  :root{--fb:64px;--fb-pad:max(22px,env(safe-area-inset-bottom,0px))}
+  .site-header{min-height:0;height:calc(var(--fb) + var(--fb-pad));padding:0 6px var(--fb-pad) 0;align-items:center}
+  .site-header .menu-btn,.site-header .hd-tools .theme,.site-header .hd-ig{height:var(--fb)}
+  .site-header .menu-btn{min-width:88px;font-size:14px;padding-left:20px}
+  .site-header .hd-tools .theme,.site-header .hd-ig{width:48px}
+  .site-header .hd-tools .theme .ico,.site-header .hd-ig svg{width:19px;height:19px}
+  body{padding-bottom:calc(var(--fb) + var(--fb-pad))}
+  .spmenu{bottom:calc(var(--fb) + var(--fb-pad));max-height:calc(100svh - var(--fb) - var(--fb-pad) - 48px)}
+}

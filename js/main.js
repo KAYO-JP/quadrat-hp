@@ -245,7 +245,7 @@
   /* ---------- about: pinned headline goes pale ---------- */
   (function(){
     var hd=document.querySelector('.about__head'); if(!hd) return;
-    gsap.to(hd,{opacity:.13,ease:'none',scrollTrigger:{trigger:hd,start:function(){return 'top '+(hhh()+40)+'px';},end:'+=45%',scrub:.6}});
+    gsap.to(hd,{opacity:.06,ease:'none',scrollTrigger:{trigger:hd,start:function(){return 'top '+(hhh()+40)+'px';},end:'+=45%',scrub:.6}});
   })();
 
   /* ---------- service: pinned headline goes pale ---------- */
