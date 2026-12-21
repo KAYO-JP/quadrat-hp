@@ -366,3 +366,6 @@
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!m.hidden){close();btn.focus();} });
   window.matchMedia('(max-width:700px)').addEventListener('change',function(q){ if(!q.matches) close(); });
 })();
+
+/* 2026-12-21: let iOS Safari apply :active on tap */
+document.addEventListener('touchstart',function(){},{passive:true});

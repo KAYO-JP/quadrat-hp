@@ -690,3 +690,22 @@ html body .ab__en,html body .ink .ab__en,html body .lead2__en,html body .lead2__
   .hero__copy,.hero__scroll,.meta.bl,.meta.br,.posters__cap{bottom:calc(var(--pad) + var(--fbh))}
   .posters__count{bottom:calc(var(--pad)*1.6 + var(--fbh))}
 }
+
+/* ---- 2026-12-21 touch: no hover, so (B) show what is tappable and (A) react on tap ---- */
+@media (hover:none){
+  html{-webkit-tap-highlight-color:transparent}
+  /* B: marks that are always visible */
+  .pill::after{content:"→";margin-left:.6em;font-weight:500}
+  .pill[target="_blank"]::after{content:"↗"}
+  .svc__open::after{content:"";display:inline-block;width:.16em;height:.16em;margin-left:.2em;vertical-align:.1em;background:var(--q-accent)}
+  /* A: feedback the moment it is pressed (same colors as hover) */
+  .pill:active,.pill.pill--sm:active{background:var(--q-accent);border-color:var(--q-accent);color:#262626;transition:none}
+  .svc__open:active,.svc__view:active,.wk__go:active,
+  .mk2__watch a:active .mk__t,.mk2__read a:active .mk__t,.mk2__watch a:active .mk__m,.mk2__read a:active .mk__m,
+  .site-header .hd-ig:active,.site-header .theme:active{color:var(--q-accent);transition:none}
+  .svc__view:active{border-bottom-color:var(--q-accent)}
+  .mk2__watch a:active .mk__img,.mk2__read a:active .mk__img{outline:2px solid var(--q-accent);outline-offset:-2px}
+}
+@media (hover:none){
+  .exit__list a:active,.exit__list a:active > span:not(.roll),.exit__sns a:active{color:var(--q-accent);opacity:1;transition:none}
+}
