@@ -682,3 +682,11 @@ html[data-theme="dark"]{--q-ink0:#3a3a3a}
 :root{--q-en:#6e6e6e}
 html[data-theme="dark"]{--q-en:#a3a3a3}
 html body .ab__en,html body .ink .ab__en,html body .lead2__en,html body .lead2__en *,html body .ab__dl dd .ab__en{color:var(--q-en)!important}
+
+/* ---- 2026-12-21 SP: lift bottom-anchored text above the bottom bar (wordmark was hidden under the header) ---- */
+@media (max-width:700px){
+  :root{--fbh:calc(var(--fb) + var(--fb-pad))}
+  .structure__word{bottom:calc(var(--pad)*2.2 + var(--fbh))}
+  .hero__copy,.hero__scroll,.meta.bl,.meta.br,.posters__cap{bottom:calc(var(--pad) + var(--fbh))}
+  .posters__count{bottom:calc(var(--pad)*1.6 + var(--fbh))}
+}
