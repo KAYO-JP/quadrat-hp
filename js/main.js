@@ -92,7 +92,7 @@
   var root=document.documentElement; root.classList.add('has-cursor');
   var x=innerWidth/2,y=innerHeight/2,cx=x,cy=y,size=14,tsize=14;
   window.addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;});
-  document.addEventListener('mouseover',function(e){var on=e.target.closest&&e.target.closest('.posters__cta,.svc__open,.mk2__watch a,.mk2__read a,.modal__lk'); tsize=on?92:14; el.classList.toggle('is-link',!!on);});
+  document.addEventListener('mouseover',function(e){var on=e.target.closest&&e.target.closest('.posters__cta,.poster__lk,.svc__open,.mk2__watch a,.mk2__read a,.modal__lk'); tsize=on?92:14; el.classList.toggle('is-link',!!on);});
   (function loop(){
     cx+=(x-cx)*.28; cy+=(y-cy)*.28; size+=(tsize-size)*.2;
     el.style.width=el.style.height=size+'px';
@@ -200,7 +200,13 @@
   ps.forEach(function(p,i){
     gsap.set(p,{zIndex:n-i,transformOrigin:'0% 50%',rotation:(i===0?0:gsap.utils.random(-2.4,2.4)),y:i*2,scale:1-Math.min(i,4)*.012});
   });
-  var t3=gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:'#s3',start:'top top',end:'+='+((n+1)*26)+'%',scrub:.9,pin:true,anticipatePin:1,
+  /* only the poster on top can be clicked (flipped ones are invisible but still lie above it) */
+  var lks=ps.map(function(p){return p.querySelector('.poster__lk');}), onTop=-2;
+  function setTop(t){var i=t>n-.5?-1:Math.round(t); if(i===onTop) return; onTop=i;
+    lks.forEach(function(a,k){if(!a) return; a.style.pointerEvents=k===i?'auto':'none'; a.tabIndex=k===i?0:-1;});}
+  ps.forEach(function(p){p.style.pointerEvents='none';});
+  setTop(0);
+  var t3=gsap.timeline({onUpdate:function(){setTop(this.time());},defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:'#s3',start:'top top',end:'+='+((n+1)*26)+'%',scrub:.9,pin:true,anticipatePin:1,
     onUpdate:function(s){var i=Math.min(n-1,Math.round(s.progress*(n-1)));cur.textContent=String(i+1).padStart(2,'0');cap.textContent=ps[i].dataset.year;}}});
   gsap.set('.posters__cta,.posters__goal',{opacity:0});
   /* entrance: the stack rises and settles while the section scrolls in (smoothed) */
