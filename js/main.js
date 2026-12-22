@@ -203,11 +203,11 @@
   /* only the poster on top can be clicked (flipped ones are invisible but still lie above it) */
   var lks=ps.map(function(p){return p.querySelector('.poster__lk');}), onTop=-2;
   function setTop(t){var i=t>n-.5?-1:Math.round(t); if(i===onTop) return; onTop=i;
+    var k0=i<0?n-1:i; cur.textContent=String(k0+1).padStart(2,'0'); cap.textContent=ps[k0].dataset.year;
     lks.forEach(function(a,k){if(!a) return; a.style.pointerEvents=k===i?'auto':'none'; a.tabIndex=k===i?0:-1;});}
   ps.forEach(function(p){p.style.pointerEvents='none';});
   setTop(0);
-  var t3=gsap.timeline({onUpdate:function(){setTop(this.time());},defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:'#s3',start:'top top',end:'+='+((n+1)*26)+'%',scrub:.9,pin:true,anticipatePin:1,
-    onUpdate:function(s){var i=Math.min(n-1,Math.round(s.progress*(n-1)));cur.textContent=String(i+1).padStart(2,'0');cap.textContent=ps[i].dataset.year;}}});
+  var t3=gsap.timeline({onUpdate:function(){setTop(this.time());},defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:'#s3',start:'top top',end:'+='+((n+1)*26)+'%',scrub:.9,pin:true,anticipatePin:1}});
   gsap.set('.posters__cta,.posters__goal',{opacity:0});
   /* entrance: the stack rises and settles while the section scrolls in (smoothed) */
   gsap.fromTo('.posters__stage',{opacity:0,y:120,scale:.92},{opacity:1,y:0,scale:1,ease:'power2.out',immediateRender:true,
