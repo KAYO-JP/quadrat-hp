@@ -37,6 +37,8 @@
     return w;
   }
   [].slice.call(document.querySelectorAll(sel)).forEach(function(el){
+    /* screen readers: read the label as one phrase, not letter by letter */
+    if(!el.hasAttribute('aria-label')){var c=el.cloneNode(true);[].slice.call(c.querySelectorAll('[aria-hidden="true"]')).forEach(function(x){x.remove();});var lb=c.textContent.replace(/\s+/g,' ').trim();if(lb)el.setAttribute('aria-label',lb);}
     [].slice.call(el.childNodes).forEach(function(n){
       if(n.nodeType!==3||!n.textContent.trim()) return;
       var txt=n.textContent.replace(/\s+$/,'').replace(/^\s+/,'');
@@ -54,7 +56,7 @@
   function show(i){
     var cur=null;
     sets.forEach(function(s){var on=(+s.dataset.set===i); s.hidden=!on; if(on)cur=s;});
-    tabs.forEach(function(t){t.classList.toggle('is-on',+t.dataset.tab===i);});
+    tabs.forEach(function(t){t.classList.toggle('is-on',+t.dataset.tab===i);t.setAttribute('aria-pressed',String(+t.dataset.tab===i));});
     m.classList.toggle('is-web',!!(cur&&cur.classList.contains('modal__set--web')));
     var sc=m.querySelector('.modal__in'); if(sc) m.scrollTop=0;
     sets.forEach(function(s){ if(s.classList.contains('modal__set--web')) s.scrollTop=0; });
@@ -272,14 +274,14 @@
     function base(){return window.innerWidth<=700?1.5:1.14;}   // keeps the face cropped out (SP crops more)
     function zoom(){return base()*1.22;}
     /* v2.6: no square — black screen, photo fades up out of the dark, then sinks back */
-    ph.style.clipPath='none'; gsap.set(ph,{opacity:0}); gsap.set(img,{scale:zoom}); gsap.set(ui,{opacity:0,y:28});
+    ph.style.clipPath='none'; gsap.set(ph,{opacity:.35});   /* 2026-12-27: never fully dark, so there is no empty screen */ gsap.set(img,{scale:zoom}); gsap.set(ui,{opacity:0,y:28});
     var tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:sec,start:'top top',end:'+=300%',pin:true,scrub:1.2,anticipatePin:1,invalidateOnRefresh:true}});
-    tl.fromTo(ph,{opacity:0},{opacity:1,duration:1.2,ease:'power1.inOut',immediateRender:false},0)
+    tl.fromTo(ph,{opacity:.35},{opacity:1,duration:1.2,ease:'power1.inOut',immediateRender:false},0)
       .fromTo(img,{scale:zoom},{scale:base,duration:1.2,ease:'power2.out',immediateRender:false},0)
       .to(ui,{opacity:1,y:0,duration:.4,ease:'power2.out'},.95)
       .to({}, {duration:.5})
       .to(ui,{opacity:0,y:-28,duration:.35,ease:'power2.in'},1.85)
-      .fromTo(ph,{opacity:1},{opacity:0,duration:1.2,ease:'power1.inOut',immediateRender:false},2.0)
+      .fromTo(ph,{opacity:1},{opacity:.35,duration:1.2,ease:'power1.inOut',immediateRender:false},2.0)
       .fromTo(img,{scale:base},{scale:zoom,duration:1.2,ease:'power2.in',immediateRender:false},2.0)
       .to({}, {duration:.85});   // tail: Note slides up over the contact while this runs
   })();
@@ -359,7 +361,7 @@
   function open(){
     clearTimeout(t); m.hidden=false; root.classList.add('is-menu'); root.style.overflow='hidden';
     btn.setAttribute('aria-expanded','true'); btn.setAttribute('aria-label','メニューを閉じる');
-    requestAnimationFrame(function(){m.classList.add('is-open');});
+    requestAnimationFrame(function(){m.classList.add('is-open');var f=m.querySelector('a');if(f)f.focus({preventScroll:true});});
   }
   function close(){
     if(m.hidden) return;

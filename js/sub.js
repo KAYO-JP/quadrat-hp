@@ -10,6 +10,8 @@
     return w;
   }
   [].slice.call(document.querySelectorAll(sel)).forEach(function(el){
+    /* screen readers: read the label as one phrase, not letter by letter */
+    if(!el.hasAttribute('aria-label')){var c=el.cloneNode(true);[].slice.call(c.querySelectorAll('[aria-hidden="true"]')).forEach(function(x){x.remove();});var lb=c.textContent.replace(/\s+/g,' ').trim();if(lb)el.setAttribute('aria-label',lb);}
     [].slice.call(el.childNodes).forEach(function(n){
       if(n.nodeType!==3||!n.textContent.trim()) return;
       var txt=n.textContent.replace(/\s+$/,'').replace(/^\s+/,'');
@@ -27,7 +29,7 @@
   function show(i){
     var cur=null;
     sets.forEach(function(s){var on=(+s.dataset.set===i); s.hidden=!on; if(on)cur=s;});
-    tabs.forEach(function(t){t.classList.toggle('is-on',+t.dataset.tab===i);});
+    tabs.forEach(function(t){t.classList.toggle('is-on',+t.dataset.tab===i);t.setAttribute('aria-pressed',String(+t.dataset.tab===i));});
     m.classList.toggle('is-web',!!(cur&&cur.classList.contains('modal__set--web')));
     var sc=m.querySelector('.modal__in'); if(sc) m.scrollTop=0;
     sets.forEach(function(s){ if(s.classList.contains('modal__set--web')) s.scrollTop=0; });

@@ -14,13 +14,17 @@
     var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null), nodes=[], n;
     while((n=tw.nextNode())) if(n.nodeValue.trim() && !n.parentNode.closest(EN)) nodes.push(n);
     var chs=[];
+    [].slice.call(el.querySelectorAll('a')).forEach(function(a){if(!a.dataset.evLabel)a.dataset.evLabel=a.textContent.trim();});   /* GA4 label */
     nodes.forEach(function(t){
       var f=document.createDocumentFragment();
       Array.from(t.nodeValue).forEach(function(c){
         if(/\s/.test(c)){ f.appendChild(document.createTextNode(c)); return; }
         var s=document.createElement('span'); s.className='ch'; s.textContent=c; f.appendChild(s); chs.push(s);
       });
-      t.parentNode.replaceChild(f,t);
+      /* screen readers get the whole sentence once; the split letters are hidden from them */
+      var sr=document.createElement('span'), vis=document.createElement('span');
+      sr.className='sr'; sr.textContent=t.nodeValue; vis.setAttribute('aria-hidden','true'); vis.appendChild(f);
+      var p=t.parentNode; p.insertBefore(sr,t); p.replaceChild(vis,t);
     });
     return {el:el,chs:chs,lit:0};
   });
