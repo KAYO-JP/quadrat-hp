@@ -5,12 +5,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>QUADRAT｜art &amp; design</title>
-  <meta name="description" content="日常に、そっと違和感を。 ── 毎日のなかに、すこしの余白とズレ。QUADRAT (コドラート)は、アクリル・色鉛筆・クラフト紙で描くMiniPosterと、その作り方の記録です。">
+  <meta name="description" content="日常に、そっと違和感を。 ── 毎日のなかに、すこしの余白とズレ。QUADRAT (コドラート)は、アクリル・色鉛筆・コラージュでつくるMiniPosterと、その作り方の記録です。">
   <link rel="canonical" href="https://kayo39.jp/quadrat/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="QUADRAT">
   <meta property="og:title" content="QUADRAT｜art &amp; design">
-  <meta property="og:description" content="日常に、そっと違和感を。 ── 毎日のなかに、すこしの余白とズレ。アクリル・色鉛筆・クラフト紙で描くMiniPosterと、その作り方の記録。">
+  <meta property="og:description" content="日常に、そっと違和感を。 ── 毎日のなかに、すこしの余白とズレ。アクリル・色鉛筆・コラージュでつくるMiniPosterと、その作り方の記録。">
   <meta property="og:url" content="https://kayo39.jp/quadrat/">
   <meta property="og:image" content="https://kayo39.jp/quadrat/assets/ogp-hub.png">
   <meta property="og:image:width" content="1200">
@@ -34,7 +34,7 @@
     r.dataset.theme = t || (mq && mq.matches ? "dark" : "light");
     if (mq && !t) { var f = function (e) { var s = null; try { s = localStorage.getItem("q-theme2"); } catch (x) { } if (s) return; r.dataset.theme = e.matches ? "dark" : "light"; window.dispatchEvent(new Event("themechange")); }; if (mq.addEventListener) mq.addEventListener("change", f); else if (mq.addListener) mq.addListener(f); }
   })();</script>
-  <link rel="stylesheet" href="css/style.css?v=20261227a">
+  <link rel="stylesheet" href="css/style.css?v=20261228a">
 </head>
 
 <body>
@@ -235,9 +235,10 @@
   </nav>
 
   <main>
+    <div class="hero-pin"><!-- pin wrapper: the hero is not moved in the page, so its entrance runs only once -->
     <section class="hero" id="s1" aria-label="QUADRAT">
       <div class="meta tr">Tokyo, Japan<br>Est. 2021</div>
-      <p class="hero__copy"><span>日常に、そっと違和感を。</span><small class="hero__sub">アクリル・色鉛筆・クラフト紙で描く、<br class="sp-only">一点もののMiniPoster。</small></p>
+      <p class="hero__copy"><span>日常に、そっと違和感を。</span><small class="hero__sub">アクリル・色鉛筆・コラージュでつくる、<br class="sp-only">一点もののMiniPoster。</small></p>
       <div class="hero__vid" aria-hidden="true"><video class="hero__vidv" data-src="assets/video/hero-013.mp4"
           data-src-sp="assets/video/hero-013-sp.mp4" data-poster="assets/video/hero-013.jpg" muted loop playsinline
           preload="none"></video></div>
@@ -283,6 +284,7 @@
       </div>
       <div class="hero__scroll">Scroll</div>
     </section>
+    </div>
 
     <section class="structure" id="s2" aria-label="Concept">
       <canvas class="structure__grid" aria-hidden="true"></canvas>
@@ -325,7 +327,7 @@
       <p class="posters__goal">いつもと変わらない部屋に、<br class="sp-only">余白を見つけて、少しだけずらす。<br>そんな一枚を探しに。</p>
       <a class="posters__cta" href="../gallery/" target="_blank" rel="noopener">Gallery<span>All works →</span></a>
       <div class="posters__count"><b>01</b><small>/ 12</small></div>
-      <div class="posters__cap"><b>2026</b>Acrylic / Colored pencil<br>Craft paper</div>
+      <div class="posters__cap"><b>2026</b>Acrylic / Colored pencil<br>Cut paper</div>
     </section>
 
 
@@ -338,7 +340,7 @@
         </div>
       </div>
       <div class="g6 about__body">
-        <p class="cap c2 rvw"><span class="rv">Tokyo / Est. 2021<br>Acrylic, colored pencil,<br>craft paper</span></p>
+        <p class="cap c2 rvw"><span class="rv">Tokyo / Est. 2021<br>Acrylic, colored pencil,<br>collage</span></p>
         <div class="lead2 c3-6">
           <p class="lead2__en"><span class="hl">QUADRAT is an art brand started in 2021. Circles, squares, lines. I find
               a little space in an ordinary room, and shift it, just slightly.</span></p>
@@ -422,7 +424,7 @@
         <div class="g6 svc__row">
           <p class="cap c1 rvw"><span class="rv">01</span></p>
           <h3 class="svc__t c2-4 rvw"><button type="button" class="rv svc__open" data-work="2">MiniPoster</button></h3>
-          <p class="cap c5-6 rvw"><span class="rv">人の手で行う、大量生産。<br>アクリル、色鉛筆、クラフト紙のMiniPoster。</span></p>
+          <p class="cap c5-6 rvw"><span class="rv">人の手で行う、大量生産。<br>アクリル、色鉛筆、コラージュのMiniPoster。</span></p>
           <div class="svc__btn"><a class="pill pill--sm" href="../gallery/" target="_blank" rel="noopener">View Gallery</a></div>
         </div>
         <div class="g6 svc__row">
@@ -484,7 +486,7 @@
   </script>
   <script src="js/ink.js?v=20261227a" defer></script>
   <script src="js/posters.js?v=20261222b" defer></script>
-  <script src="js/main.js?v=20261227a" defer></script>
+  <script src="js/main.js?v=20261228a" defer></script>
   <script src="/analytics.js" defer></script>
 </body>
 

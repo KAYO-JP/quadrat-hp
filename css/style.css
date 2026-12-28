@@ -735,3 +735,11 @@ html body .ab__en,html body .ink .ab__en,html body .lead2__en,html body .lead2__
 }
 /* LCP: the line under the catch copy also uses the phone's own font, so it is not repainted when the web font arrives */
 .hero__sub{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Yu Gothic",sans-serif}
+
+/* ---- 2026-12-28 hero entrance (was GSAP; CSS starts with the first paint) ---- */
+@media (prefers-reduced-motion:no-preference){
+  .hero__in{animation:heroIn 1.4s cubic-bezier(.215,.61,.355,1) backwards}
+  .hero .meta,.hero__scroll{animation:heroFade 1s ease-out .8s backwards}
+}
+@keyframes heroIn{from{opacity:0;transform:scale(.94)}}
+@keyframes heroFade{from{opacity:0}}

@@ -102,7 +102,10 @@
     requestAnimationFrame(loop);
   })();
 })();
-(function(){
+/* 2026-12-28: start the motion after the first paint, so the catch copy is on screen at once */
+(function(start){
+  requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(start,0);});});
+})(function(){
   var root=document.documentElement;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce||!window.gsap||!window.ScrollTrigger){return;}   // static layout stays
@@ -122,8 +125,7 @@
     var g=geom(); var need=Math.hypot(innerWidth,innerHeight)/2;
     return (need/(g.rad*0.74))*1.06;
   }
-  gsap.from('.hero__in',{opacity:0,scale:.94,duration:1.4,ease:'power3.out'});
-  gsap.from('.hero .meta,.hero__scroll',{opacity:0,duration:1,delay:.8});   // the catch copy shows at once (fast LCP)
+  /* the entrance fade of the mark is in style.css (heroIn / heroFade) */
 
   /* 制作の動画：ロゴの輪のなかから、拡大にあわせて広がる */
   var hvw=document.querySelector('.hero__vid'), hv=document.querySelector('.hero__vidv'), ring={x:0,y:0,r:0};
@@ -140,7 +142,7 @@
     var r=ring.r*gsap.getProperty(svg,'scale');
     hvw.style.clipPath=(r>Math.hypot(innerWidth,innerHeight))?'none':'circle('+r+'px at '+ring.x+'px '+ring.y+'px)';
   }
-  var t1=gsap.timeline({scrollTrigger:{trigger:'#s1',start:'top top',end:'+=340%',scrub:.6,pin:true,anticipatePin:1,invalidateOnRefresh:true,
+  var t1=gsap.timeline({scrollTrigger:{trigger:'#s1',start:'top top',end:'+=340%',scrub:.6,pin:true,pinSpacer:'.hero-pin',anticipatePin:1,invalidateOnRefresh:true,
     onRefreshInit:function(){gsap.set(svg,{scale:1,opacity:1});var g=geom();svg.style.transformOrigin=g.cx+'px '+g.cy+'px';
       var sr=svg.getBoundingClientRect(), hr=document.getElementById('s1').getBoundingClientRect();
       ring.x=sr.left-hr.left+g.cx; ring.y=sr.top-hr.top+g.cy; ring.r=g.rad*0.74; clipVid();}}});
@@ -299,8 +301,15 @@
     gsap.to(chars,{opacity:1,ease:'none',stagger:.5/chars.length,scrollTrigger:{trigger:p,start:'top 88%',end:'bottom 42%',scrub:.6}});
   });
 
-  window.addEventListener('load',function(){ScrollTrigger.refresh();});
-})();
+  /* links such as index.html#service: the pinned scenes add height above the target, so go there again */
+  var y0=window.scrollY;
+  function settle(){
+    ScrollTrigger.refresh();
+    var id=location.hash.slice(1), el=id&&document.getElementById(id);
+    if(el&&Math.abs(window.scrollY-y0)<4) el.scrollIntoView();
+  }
+  if(document.readyState==='complete') settle(); else window.addEventListener('load',settle);
+});
 
 (function(){
   /* elevator: shows which section you are on, click a square to go there */
