@@ -764,3 +764,11 @@ html body .ab__en,html body .ink .ab__en,html body .lead2__en,html body .lead2__
 .is-static .try-room{position:static;width:max-content;max-width:100%;margin:var(--pad) 0 0;opacity:1;pointer-events:auto}
 @media (min-width:701px){.is-static .try-room{width:min(36vw,480px)}}
 @media (prefers-reduced-motion:reduce){.try-room__btn{transition:none}.try-room:hover .try-room__btn{transform:none}}
+
+/* ---- 2026-12-31 header: Room added (6 links, 8 columns) ---- */
+@media (min-width:701px){
+  .site-header{grid-template-columns:minmax(max-content,1fr) repeat(7,minmax(0,1fr))}
+  .site-header > a:first-child{margin-right:14px}
+  .site-header nav a:nth-child(6){grid-column:8}
+}
+@media (max-width:700px){.spmenu.is-open a:nth-child(6){transition-delay:.28s}}
