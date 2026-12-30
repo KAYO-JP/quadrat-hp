@@ -34,7 +34,7 @@
     r.dataset.theme = t || (mq && mq.matches ? "dark" : "light");
     if (mq && !t) { var f = function (e) { var s = null; try { s = localStorage.getItem("q-theme2"); } catch (x) { } if (s) return; r.dataset.theme = e.matches ? "dark" : "light"; window.dispatchEvent(new Event("themechange")); }; if (mq.addEventListener) mq.addEventListener("change", f); else if (mq.addListener) mq.addListener(f); }
   })();</script>
-  <link rel="stylesheet" href="css/style.css?v=20261228a">
+  <link rel="stylesheet" href="css/style.css?v=20261231a">
 </head>
 
 <body>
@@ -326,6 +326,7 @@
       </div>
       <p class="posters__goal">いつもと変わらない部屋に、<br class="sp-only">余白を見つけて、少しだけずらす。<br>そんな一枚を探しに。</p>
       <a class="posters__cta" href="../gallery/" target="_blank" rel="noopener">Gallery<span>All works →</span></a>
+      <a class="try-room" href="/kazaru/" target="_blank" rel="noopener" data-ev="to_room" data-ev-label="部屋に飾ってみる"><img src="assets/room.webp?v=1" alt="" width="1200" height="800" loading="lazy"><span class="try-room__btn">部屋に飾ってみる →</span></a>
       <div class="posters__count"><b>01</b><small>/ 12</small></div>
       <div class="posters__cap"><b>2026</b>Acrylic / Colored pencil<br>Collage</div>
     </section>
@@ -486,7 +487,7 @@
   </script>
   <script src="js/ink.js?v=20261227a" defer></script>
   <script src="js/posters.js?v=20261222b" defer></script>
-  <script src="js/main.js?v=20261228a" defer></script>
+  <script src="js/main.js?v=20261231a" defer></script>
   <script src="/analytics.js" defer></script>
 </body>
 

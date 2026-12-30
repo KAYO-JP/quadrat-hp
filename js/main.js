@@ -94,7 +94,7 @@
   var root=document.documentElement; root.classList.add('has-cursor');
   var x=innerWidth/2,y=innerHeight/2,cx=x,cy=y,size=14,tsize=14;
   window.addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;});
-  document.addEventListener('mouseover',function(e){var on=e.target.closest&&e.target.closest('.posters__cta,.poster__lk,.svc__open,.mk2__watch a,.mk2__read a,.modal__lk'); tsize=on?92:14; el.classList.toggle('is-link',!!on);});
+  document.addEventListener('mouseover',function(e){var on=e.target.closest&&e.target.closest('.posters__cta,.try-room,.poster__lk,.svc__open,.mk2__watch a,.mk2__read a,.modal__lk'); tsize=on?92:14; el.classList.toggle('is-link',!!on);});
   (function loop(){
     cx+=(x-cx)*.28; cy+=(y-cy)*.28; size+=(tsize-size)*.2;
     el.style.width=el.style.height=size+'px';
@@ -205,14 +205,16 @@
     gsap.set(p,{zIndex:n-i,transformOrigin:'0% 50%',rotation:(i===0?0:gsap.utils.random(-2.4,2.4)),y:i*2,scale:1-Math.min(i,4)*.012});
   });
   /* only the poster on top can be clicked (flipped ones are invisible but still lie above it) */
-  var lks=ps.map(function(p){return p.querySelector('.poster__lk');}), onTop=-2;
+  var lks=ps.map(function(p){return p.querySelector('.poster__lk');}), onTop=-2, ends=gsap.utils.toArray('.posters__cta,.try-room');
   function setTop(t){var i=t>n-.5?-1:Math.round(t); if(i===onTop) return; onTop=i;
     var k0=i<0?n-1:i; cur.textContent=String(k0+1).padStart(2,'0'); cap.textContent=ps[k0].dataset.year;
+    /* the last screen's links work only while it is showing (also when scrolling back up) */
+    ends.forEach(function(a){a.style.pointerEvents=i<0?'auto':'none'; a.tabIndex=i<0?0:-1;});
     lks.forEach(function(a,k){if(!a) return; a.style.pointerEvents=k===i?'auto':'none'; a.tabIndex=k===i?0:-1;});}
   ps.forEach(function(p){p.style.pointerEvents='none';});
   setTop(0);
   var t3=gsap.timeline({onUpdate:function(){setTop(this.time());},defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:'#s3',start:'top top',end:'+='+((n+1)*26)+'%',scrub:.9,pin:true,anticipatePin:1}});
-  gsap.set('.posters__cta,.posters__goal',{opacity:0});
+  gsap.set('.posters__cta,.posters__goal,.try-room',{opacity:0});
   /* entrance: the stack rises and settles while the section scrolls in (smoothed) */
   gsap.fromTo('.posters__stage',{opacity:0,y:120,scale:.92},{opacity:1,y:0,scale:1,ease:'power2.out',immediateRender:true,
     scrollTrigger:{trigger:'#s3',start:'top 100%',end:'top top',scrub:1}});
@@ -224,7 +226,7 @@
     for(var k=i+2;k<Math.min(n,i+5);k++){t3.to(ps[k],{scale:1-(k-i-1)*.012,y:(k-i-1)*2,duration:1},i);}
   })(i);}
   t3.to(ps[n-1],{rotationY:-150,xPercent:-12,opacity:0,duration:1},n-1)
-    .fromTo('.posters__goal,.posters__cta',{opacity:0,y:40},{opacity:1,y:0,duration:.9,onStart:function(){document.querySelector('.posters__cta').style.pointerEvents='auto';}},n-.2)
+    .fromTo('.posters__goal,.posters__cta,.try-room',{opacity:0,y:40},{opacity:1,y:0,duration:.9},n-.2)
     .to({}, {duration:.6});
 
 

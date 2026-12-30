@@ -743,3 +743,24 @@ html body .ab__en,html body .ink .ab__en,html body .lead2__en,html body .lead2__
 }
 @keyframes heroIn{from{opacity:0;transform:scale(.94)}}
 @keyframes heroFade{from{opacity:0}}
+
+/* ---- 2026-12-31 MiniPoster last screen: link to the room app (/kazaru/). PC = picture + button beside Gallery / SP = button only ---- */
+.try-room{position:absolute;z-index:60;display:block;color:var(--q-paper);pointer-events:none}
+.try-room img{display:none}
+.try-room__btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:1px solid currentColor;font:600 14px/1.2 var(--f-jp);letter-spacing:.02em;white-space:nowrap;transition:transform .35s cubic-bezier(.3,2.2,.5,1),background-color .2s,color .2s,border-color .2s}
+.try-room:focus-visible{outline:2px solid var(--q-accent);outline-offset:4px}
+.try-room:active .try-room__btn{background:var(--q-accent);border-color:var(--q-accent);color:#262626}
+@media (max-width:700px){
+  .try-room{left:0;right:0;width:max-content;margin:0 auto;top:calc(50% + clamp(44px,12vw,200px)*.63 + 34px)}
+}
+@media (min-width:701px){
+  .try-room{--tw:min(36vw,56svh);left:17vw;width:var(--tw);top:calc(57% - (var(--tw)/1.5 + 52px)/2)}
+  .try-room img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+  .try-room__btn{background:var(--q-paper);color:var(--q-black);border-color:var(--q-paper)}
+  .posters__cta{left:calc((17vw + min(36vw,56svh) + 95vw)/2);top:57%;font-size:clamp(44px,9.4vw,160px)}
+  .posters__goal{bottom:calc(43% + (min(36vw,56svh)/1.5 + 52px)/2 + 26px)}
+}
+@media (hover:hover){.try-room:hover .try-room__btn{background:var(--q-accent);border-color:var(--q-accent);color:#262626;transform:rotate(-2deg)}}
+.is-static .try-room{position:static;width:max-content;max-width:100%;margin:var(--pad) 0 0;opacity:1;pointer-events:auto}
+@media (min-width:701px){.is-static .try-room{width:min(36vw,480px)}}
+@media (prefers-reduced-motion:reduce){.try-room__btn{transition:none}.try-room:hover .try-room__btn{transform:none}}
